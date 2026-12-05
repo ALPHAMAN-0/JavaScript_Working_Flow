@@ -1,29 +1,40 @@
-# Documentation index
+# JavaScript Engine Debugger Visualizer: documentation
 
-This folder holds the project documentation for the JavaScript Engine Debugger Visualizer. The docs follow the docs-as-code approach: they live in the repository next to the code, and they change in the same pull request as the code they describe.
+The JavaScript Engine Debugger Visualizer is a static web page that teaches how the JavaScript runtime works. A learner writes JavaScript, and the page shows the call stack, the Web APIs, the microtask and callback queues and the event loop, step by step. It is written in vanilla HTML, CSS and JavaScript, with no build step and no dependencies.
 
-## What is in this folder
+## The five pillars
 
-| Folder or file | What it holds |
-|----------------|---------------|
-| [architecture/README.md](architecture/README.md) | arc42 architecture documentation, one file per section (12 sections). |
-| [adr/README.md](adr/README.md) | Architecture Decision Records (ADRs): why the main technical choices were made. The index lists every ADR. |
-| [adr/template.md](adr/template.md) | Blank template for a new ADR. |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix (RTM): each requirement, its design, its code and its tests. |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-The main project overview is in the root [README.md](../README.md). The root [ARCHITECTURE.md](../ARCHITECTURE.md) and [CLAUDE.md](../CLAUDE.md) are short working notes for contributors and tools.
+## Where to start
 
-## Docs as code
+| You are | Read |
+|---------|------|
+| New to the project | [arc42 section 1, Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [C4 Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) and [arc42 section 11, risks](02-arc42/11-risks-and-technical-debt.md) |
+| Running or publishing it | [arc42 section 7, Deployment view](02-arc42/07-deployment-view.md) |
 
-These rules apply to every change in this repository:
+## Other documentation
 
-1. Docs live in the repository, next to the code. Do not keep architecture notes outside it.
-2. Docs are Markdown files. Diagrams are Mermaid code blocks, so they render on GitHub.
-3. A change to the code that changes the structure, the behaviour or the setup updates the matching docs in the same pull request.
-4. A new architectural decision gets a new ADR. Do not rewrite an accepted ADR. To change a decision, write a new ADR that supersedes it, and mark the old one as superseded.
-5. Every new requirement gets a row in the RTM, with its status.
-6. Do not put secrets, personal data or real environment values in any doc.
+These files are outside `docs/`. The earlier run did not write them, and this update did not change them.
 
-## Publishing note
+- [README.md](../README.md): the project overview, the features, how to use the page and the folder structure.
+- [ARCHITECTURE.md](../ARCHITECTURE.md): a short architecture note for contributors. Its diagram is out of date, see [arc42 section 11](02-arc42/11-risks-and-technical-debt.md), R-08.
+- [CLAUDE.md](../CLAUDE.md): working rules for contributors and tools.
+- [Instruction.md](../Instruction.md): a setup note that asks for the project docs.
+- Per-file notes at the repository root, one for each page and script: `index.html.md`, `style.css.md`, `engine.js.md`, `main.js.md`, `queue.js.md`, `stack.js.md` and `ui.js.md`.
 
-The repository root is published by GitHub Pages from the `main` branch with Jekyll. Every Markdown file under `docs/` is therefore part of the published site as well as the repository. Keep the docs free of anything that should not be public.
+All of these root files are published with the site (inferred). See [arc42 section 11](02-arc42/11-risks-and-technical-debt.md), R-11.
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `ee1aaff` | Whole repository. Migrated from the 2026-12-05 layout to the five pillars. Code unchanged since `2d808c7` |
